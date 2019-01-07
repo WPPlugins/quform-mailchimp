@@ -339,7 +339,7 @@ class Quform_Mailchimp_Integration_Builder
         }
 
         $api = new Quform_Mailchimp_Client($apiKey);
-        $response = $api->get('lists');
+        $response = $api->get('lists', array('count' => 10000));
 
         if (is_wp_error($response)) {
             wp_send_json(array(

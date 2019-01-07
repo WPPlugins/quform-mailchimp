@@ -54,7 +54,7 @@ class Quform_Mailchimp_Client
         );
 
         if (count($data)) {
-            $args['body'] = wp_json_encode($data);
+            $args['body'] = $method == 'POST' ? wp_json_encode($data) : $data;
         }
 
         $response = wp_remote_request($url, $args);
