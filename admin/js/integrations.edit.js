@@ -746,11 +746,13 @@ var quform = (function (quform, $, editL10n, coreL10n) {
          * @param {array} elements
          */
         rebuildInsertVariableMenuElements: function (elements) {
+            var variables = [];
+
             for (var i = 0; i < elements.length; i++) {
                 var element = elements[i],
                     shortLabel = module.shorten(element.label);
 
-                c.get('#qfb-mc-insert-variable-element').append($('<div class="qfb-mc-variable">').data({
+                variables.push($('<div class="qfb-mc-variable">').data({
                     tag: '{element|id:' + element.id + '|' + shortLabel + '}',
                     id: element.id
                 }).html([
@@ -758,6 +760,8 @@ var quform = (function (quform, $, editL10n, coreL10n) {
                     $('<span class="qfb-mc-variable-identifier">').text('(' + element.identifier + ')')
                 ]));
             }
+
+            c.get('#qfb-mc-insert-variable-element').html(variables);
         },
 
         /**

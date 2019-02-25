@@ -54,7 +54,7 @@ class Quform_Mailchimp_Client
         );
 
         if (count($data)) {
-            $args['body'] = $method == 'POST' ? wp_json_encode($data) : $data;
+            $args['body'] = $this->prepareData($data, $method);
         }
 
         $response = wp_remote_request($url, $args);
@@ -84,5 +84,38 @@ class Quform_Mailchimp_Client
     public function post($endpoint, array $data = array())
     {
         return $this->request('POST', $endpoint, $data);
+    }
+
+    /**
+     * Send a PUT request to the Mailchimp API
+     *
+     * @param   string          $endpoint  The API endpoint to call
+     * @param   array           $data      Data array to send
+     * @return  array|WP_Error
+     */
+    public function put($endpoint, array $data = array())
+    {
+        return $this->request('PUT', $endpoint, $data);
+    }
+
+    /**
+     * Convert the data into the correct format for the given request method
+     *
+     * @param   array         $data    The request data
+     * @param   string        $method  HTTP method verb
+     * @return  array|string           The prepared data
+     */
+    protected function prepareData(array $data, $method)
+    {
+        $method = strtoupper($method);
+
+        switch ($method) {
+            case 'POST':
+            case 'PUT':
+                $data = wp_json_encode($data);
+                break;
+        }
+
+        return $data;
     }
 }

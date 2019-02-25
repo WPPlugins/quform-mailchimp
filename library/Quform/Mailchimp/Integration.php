@@ -48,11 +48,18 @@ class Quform_Mailchimp_Integration
         }
 
         $api = new Quform_Mailchimp_Client($apiKey);
-        $endpoint = sprintf('/lists/%s/members', $this->config('listId'));
+        $emailAddress = $emailElement->getValue();
+        $hashedEmailAddress = md5(strtolower($emailAddress));
+
+        $endpoint = sprintf(
+            '/lists/%s/members/%s',
+            $this->config('listId'),
+            $hashedEmailAddress
+        );
 
         $data = array(
-            'email_address' => $emailElement->getValue(),
-            'status' => $this->config('doubleOptIn') ? 'pending' : 'subscribed',
+            'email_address' => $emailAddress,
+            'status_if_new' => $this->config('doubleOptIn') ? 'pending' : 'subscribed',
             'ip_signup' => Quform::getClientIp(),
             'timestamp_signup' => current_time('mysql', true)
         );
@@ -72,7 +79,7 @@ class Quform_Mailchimp_Integration
         $data = apply_filters('quform_mailchimp_integration_data', $data);
         $data = apply_filters('quform_mailchimp_integration_data_' . $this->config('id'), $data);
 
-        $api->post($endpoint, $data);
+        $api->put($endpoint, $data);
     }
 
     /**
