@@ -76,8 +76,8 @@ class Quform_Mailchimp_Integration
             $data['interests'] = $groups;
         }
 
-        $data = apply_filters('quform_mailchimp_integration_data', $data);
-        $data = apply_filters('quform_mailchimp_integration_data_' . $this->config('id'), $data);
+        $data = apply_filters('quform_mailchimp_integration_data', $data, $this->form, $this);
+        $data = apply_filters('quform_mailchimp_integration_data_' . $this->config('id'), $data, $this->form, $this);
 
         $api->put($endpoint, $data);
     }
@@ -97,8 +97,8 @@ class Quform_Mailchimp_Integration
             }
         }
 
-        $mergeFields = apply_filters('quform_mailchimp_integration_merge_fields', $mergeFields);
-        $mergeFields = apply_filters('quform_mailchimp_integration_merge_fields_' . $this->config('id'), $mergeFields);
+        $mergeFields = apply_filters('quform_mailchimp_integration_merge_fields', $mergeFields, $this->form, $this);
+        $mergeFields = apply_filters('quform_mailchimp_integration_merge_fields_' . $this->config('id'), $mergeFields, $this->form, $this);
 
         return $mergeFields;
     }
@@ -116,8 +116,8 @@ class Quform_Mailchimp_Integration
             $groups[$group] = true;
         }
 
-        $groups = apply_filters('quform_mailchimp_integration_groups', $groups);
-        $groups = apply_filters('quform_mailchimp_integration_groups_' . $this->config('id'), $groups);
+        $groups = apply_filters('quform_mailchimp_integration_groups', $groups, $this->form, $this);
+        $groups = apply_filters('quform_mailchimp_integration_groups_' . $this->config('id'), $groups, $this->form, $this);
 
         return $groups;
     }

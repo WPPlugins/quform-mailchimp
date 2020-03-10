@@ -36,6 +36,10 @@ class Quform_Mailchimp_Permissions
                 $role->add_cap($cap);
             }
         }
+
+        // Refresh the capabilities for the current user, so that the "Mailchimp" menu item appears on the first request
+        // after activating the plugin, otherwise a page refresh is needed
+        wp_get_current_user()->get_role_caps();
     }
 
     /**
