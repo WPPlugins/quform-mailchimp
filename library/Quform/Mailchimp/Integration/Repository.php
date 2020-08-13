@@ -1,5 +1,9 @@
 <?php
 
+/**
+ * @copyright Copyright (c) 2009-2020 ThemeCatcher (https://www.themecatcher.net)
+ */
+
 class Quform_Mailchimp_Integration_Repository
 {
     /**
@@ -60,7 +64,7 @@ class Quform_Mailchimp_Integration_Repository
 
         if (Quform::isNonEmptyString($args['search'])) {
             $search = '%' . $wpdb->esc_like($args['search']) . '%';
-            $where[] = $wpdb->prepare("(i.list_name LIKE '%s' OR f.name LIKE '%s')", array($search, $search));
+            $where[] = $wpdb->prepare("(i.name LIKE '%s' OR i.list_name LIKE '%s' OR f.name LIKE '%s')", array($search, $search, $search));
         }
 
         $sql .= " WHERE " . join(' AND ', $where);

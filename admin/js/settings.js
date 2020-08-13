@@ -3,7 +3,7 @@
  *
  * Mailchimp settings module
  *
- * @copyright 2009-2018 ThemeCatcher (https://www.themecatcher.net)
+ * @copyright Copyright (c) 2009-2020 ThemeCatcher (https://www.themecatcher.net)
  */
 
 /* globals jQuery, quformMailchimpSettingsL10n, quformCoreL10n */
@@ -65,7 +65,7 @@ var quform = (function (quform, $, settingsL10n, coreL10n) {
             }
             saving = true;
 
-            c.get('#qfb-settings-save-loading').show().animate({maxWidth:"43px"});
+            c.get('#qfb-settings-save-loading').show().animate({ maxWidth: '43px' });
 
             if (typeof savingTimeout === 'number') {
                 clearTimeout(savingTimeout);
@@ -95,7 +95,7 @@ var quform = (function (quform, $, settingsL10n, coreL10n) {
                 module.onSaveError(coreL10n.ajaxError);
             }).always(function () {
                 saving = false;
-                c.get('#qfb-settings-save-loading').animate({maxWidth:"0"}).hide();
+                c.get('#qfb-settings-save-loading').css({ maxWidth: 0 }).hide();
             });
         },
 
@@ -207,7 +207,7 @@ var quform = (function (quform, $, settingsL10n, coreL10n) {
             }).fail(function () {
                 module.onVerificationError(coreL10n.ajaxError);
             }).always(function () {
-                c.get('#qfb-mc-settings-verify-loading').hide().css({ maxWidth: 0 });
+                c.get('#qfb-mc-settings-verify-loading').css({ maxWidth: 0 }).hide();
                 verifying = false;
             });
         },

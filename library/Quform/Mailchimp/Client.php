@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright Copyright (c) 2009-2018 ThemeCatcher (https://www.themecatcher.net)
+ * @copyright Copyright (c) 2009-2020 ThemeCatcher (https://www.themecatcher.net)
  */
 
 class Quform_Mailchimp_Client
@@ -99,6 +99,18 @@ class Quform_Mailchimp_Client
     }
 
     /**
+     * Send a PATCH request to the Mailchimp API
+     *
+     * @param   string          $endpoint  The API endpoint to call
+     * @param   array           $data      Data array to send
+     * @return  array|WP_Error
+     */
+    public function patch($endpoint, array $data = array())
+    {
+        return $this->request('PATCH', $endpoint, $data);
+    }
+
+    /**
      * Convert the data into the correct format for the given request method
      *
      * @param   array         $data    The request data
@@ -112,6 +124,7 @@ class Quform_Mailchimp_Client
         switch ($method) {
             case 'POST':
             case 'PUT':
+            case 'PATCH':
                 $data = wp_json_encode($data);
                 break;
         }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright Copyright (c) 2009-2018 ThemeCatcher (https://www.themecatcher.net)
+ * @copyright Copyright (c) 2009-2020 ThemeCatcher (https://www.themecatcher.net)
  */
 class Quform_Mailchimp_Dispatcher
 {
@@ -46,13 +46,13 @@ class Quform_Mailchimp_Dispatcher
     }
 
     /**
-     * Show an admin notice if the Quform plugin is not compatible with this addon
+     * Show an admin notice if the Quform plugin is not compatible with this add-on
      */
     public function showUpdateQuformNotice()
     {
         printf(
             '<div class="notice notice-error"><p>%s</p></div>',
-            esc_html__('Please update the Quform plugin to version 2.6.0 or later to use the Quform Mailchimp addon.', 'quform-mailchimp')
+            esc_html__('Please update the Quform plugin to version 2.6.0 or later to use the Quform Mailchimp add-on.', 'quform-mailchimp')
         );
     }
 }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright Copyright (c) 2009-2018 ThemeCatcher (https://www.themecatcher.net)
+ * @copyright Copyright (c) 2009-2020 ThemeCatcher (https://www.themecatcher.net)
  */
 
 class Quform_Mailchimp_Settings
@@ -80,7 +80,7 @@ class Quform_Mailchimp_Settings
     }
 
     /**
-     * Validate the request to add a new integration
+     * Validate the request to verify the API key
      */
     protected function validateVerifyApiKeyRequest()
     {

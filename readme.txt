@@ -3,8 +3,8 @@ Contributors: ThemeCatcher
 Donate link: https://www.themecatcher.net/#buy-us-a-coffee
 Tags: mailchimp, form builder, email marketing, forms, quform, gdpr
 Requires at least: 4.6
-Tested up to: 5.4
-Stable tag: 1.0.3
+Tested up to: 5.5
+Stable tag: 1.0.4
 Requires PHP: 5.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -47,9 +47,16 @@ Use conditional logic to only add the contact to Mailchimp if they have given co
 
 == Installation ==
 
-Upload the Quform Mailchimp plugin to your site. Activate it, then configure the Mailchimp integrations at Quform -> Mailchimp on the WordPress menu.
+Upload the Quform Mailchimp plugin to your site. Activate it, then configure the Mailchimp integrations at Forms -> Mailchimp on the WordPress menu.
+
+For full instructions please see our [Mailchimp integration guide](https://support.themecatcher.net/quform-wordpress-v2/guides/integration/mailchimp).
 
 == Changelog ==
+
+= 1.0.4 =
+* Fixed re-subscribing for contacts who have unsubscribed
+* Fixed searching integrations not working for the integration name
+* Fixed a conflict with WPML
 
 = 1.0.3 =
 * Added missing arguments to the integration hooks

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright Copyright (c) 2009-2018 ThemeCatcher (https://www.themecatcher.net)
+ * @copyright Copyright (c) 2009-2020 ThemeCatcher (https://www.themecatcher.net)
  */
 
 class Quform_Mailchimp_Admin_Page_Controller

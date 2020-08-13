@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright Copyright (c) 2009-2018 ThemeCatcher (https://www.themecatcher.net)
+ * @copyright Copyright (c) 2009-2020 ThemeCatcher (https://www.themecatcher.net)
  */
 
 class Quform_Mailchimp_Admin_Page_Settings extends Quform_Mailchimp_Admin_Page
@@ -68,12 +68,19 @@ class Quform_Mailchimp_Admin_Page_Settings extends Quform_Mailchimp_Admin_Page
         $this->template = QUFORM_MAILCHIMP_TEMPLATE_PATH . '/admin/settings.php';
     }
 
+    /**
+     * Process this page and send data to the view
+     */
     public function process()
     {
+        if ( ! current_user_can('quform_mailchimp_settings')) {
+            wp_die(__( 'You do not have sufficient permissions to access this page.', 'quform-mailchimp'), 403);
+        }
+
         $this->view->with(array(
             'options' => $this->options,
             'roles' => get_editable_roles(),
-            'caps' => $this->permissions->getAllCapabilities(),
+            'caps' => $this->permissions->getAllCapabilitiesWithDescriptions(),
         ));
     }
 

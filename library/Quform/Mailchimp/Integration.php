@@ -1,5 +1,9 @@
 <?php
 
+/**
+ * @copyright Copyright (c) 2009-2020 ThemeCatcher (https://www.themecatcher.net)
+ */
+
 class Quform_Mailchimp_Integration
 {
     /**
@@ -79,7 +83,18 @@ class Quform_Mailchimp_Integration
         $data = apply_filters('quform_mailchimp_integration_data', $data, $this->form, $this);
         $data = apply_filters('quform_mailchimp_integration_data_' . $this->config('id'), $data, $this->form, $this);
 
-        $api->put($endpoint, $data);
+        $response = $api->put($endpoint, $data);
+
+        $code = wp_remote_retrieve_response_code($response);
+        $body = wp_remote_retrieve_body($response);
+
+        if ($code === 200 && Quform::isNonEmptyString($body)) {
+            $contact = json_decode($body, true);
+
+            if (is_array($contact) && isset($contact['status']) && $contact['status'] == 'unsubscribed') {
+                $api->patch($endpoint, array('status' => $this->config('doubleOptIn') ? 'pending' : 'subscribed'));
+            }
+        }
     }
 
     /**

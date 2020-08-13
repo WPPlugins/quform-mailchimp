@@ -3,7 +3,7 @@
  *
  * Mailchimp integrations edit module
  *
- * @copyright Copyright (c) 2018 ThemeCatcher (https://www.themecatcher.net)
+ * @copyright Copyright (c) 2009-2020 ThemeCatcher (https://www.themecatcher.net)
  */
 
 /* globals jQuery, quformMailchimpIntegrationsEditL10n, quformCoreL10n */
@@ -925,7 +925,7 @@ var quform = (function (quform, $, editL10n, coreL10n) {
                 response = core.sanitizeResponse(response);
 
                 if (response.type === 'success') {
-                    module.currentLogicSources = response.logicSources; // TODO was here
+                    module.currentLogicSources = response.logicSources;
                     module.buildLogic([
                             { text: editL10n.runThisIntegration, value: '1', selected: action },
                             { text: editL10n.doNotRunThisIntegration, value: '0', selected: ! action }
@@ -1258,7 +1258,7 @@ var quform = (function (quform, $, editL10n, coreL10n) {
         },
 
         /**
-         * Refresh the available tags and values in the merge fields
+         * Refresh the logic rules based on the current integration settings
          */
         resyncLogic: function () {
             module.update();

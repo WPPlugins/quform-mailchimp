@@ -1,5 +1,9 @@
 <?php
 
+/**
+ * @copyright Copyright (c) 2009-2020 ThemeCatcher (https://www.themecatcher.net)
+ */
+
 class Quform_Mailchimp_Integration_Builder
 {
     /**
@@ -659,6 +663,26 @@ class Quform_Mailchimp_Integration_Builder
         </div>
         <?php
         return ob_get_clean();
+    }
+
+    /**
+     * Get the HTML for a blank logic rule
+     *
+     * @return string
+     */
+    public function getLogicRuleHtml()
+    {
+        $output = '<div class="qfb-logic-rule qfb-box">';
+        $output .= '<div class="qfb-logic-rule-columns qfb-cf">';
+        $output .= '<div class="qfb-logic-rule-column qfb-logic-rule-column-element"></div>';
+        $output .= '<div class="qfb-logic-rule-column qfb-logic-rule-column-operator"></div>';
+        $output .= '<div class="qfb-logic-rule-column qfb-logic-rule-column-value"></div>';
+        $output .= '</div>';
+        $output .= sprintf('<span class="qfb-small-add-button mdi mdi-add_circle" title="%s"></span>', esc_attr__('Add new logic rule', 'quform-mailchimp'));
+        $output .= sprintf('<span class="qfb-small-remove-button fa fa-trash" title="%s"></span>', esc_attr__('Remove logic rule', 'quform-mailchimp'));
+        $output .= '</div>';
+
+        return $output;
     }
 
     /**

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright Copyright (c) 2009-2018 ThemeCatcher (https://www.themecatcher.net)
+ * @copyright Copyright (c) 2009-2020 ThemeCatcher (https://www.themecatcher.net)
  */
 
 class Quform_Mailchimp_Admin_Page_Integrations_Edit extends Quform_Mailchimp_Admin_Page
@@ -82,7 +82,7 @@ class Quform_Mailchimp_Admin_Page_Integrations_Edit extends Quform_Mailchimp_Adm
             'ifAnyOfTheseRulesMatch' => __('if any of these rules match', 'quform-mailchimp'),
             'noLogicElements' => __('There are no elements available to use for logic rules.', 'quform-mailchimp'),
             'noLogicRules' => __('There are no logic rules yet, click "Add logic rule" to add one.', 'quform-mailchimp'),
-            'logicRuleHtml' => $this->getLogicRuleHtml(),
+            'logicRuleHtml' => $this->integrationBuilder->getLogicRuleHtml(),
             'adminLabelElementId' => __('%1$s (%2$s)', 'quform-mailchimp'), /* translators: %1$s = element admin label, %2$s = element unique ID */
             'is' => __('is', 'quform-mailchimp'),
             'isNot' => __('is not', 'quform-mailchimp'),
@@ -153,25 +153,5 @@ class Quform_Mailchimp_Admin_Page_Integrations_Edit extends Quform_Mailchimp_Adm
         $extra[40] = sprintf('<div class="qfb-nav-item qfb-nav-page-info"><i class="qfb-nav-page-icon qfb-nav-mailchimp-icon"></i><span class="qfb-nav-page-title">%s</span></div>', esc_html__('Edit Mailchimp Integration', 'quform-mailchimp'));
 
         return parent::getNavHtml($currentForm, $extra);
-    }
-
-    /**
-     * Get the HTML for a blank logic rule
-     *
-     * @return string
-     */
-    protected function getLogicRuleHtml()
-    {
-        $output = '<div class="qfb-logic-rule qfb-box">';
-        $output .= '<div class="qfb-logic-rule-columns qfb-cf">';
-        $output .= '<div class="qfb-logic-rule-column qfb-logic-rule-column-element"></div>';
-        $output .= '<div class="qfb-logic-rule-column qfb-logic-rule-column-operator"></div>';
-        $output .= '<div class="qfb-logic-rule-column qfb-logic-rule-column-value"></div>';
-        $output .= '</div>';
-        $output .= sprintf('<span class="qfb-small-add-button mdi mdi-add_circle" title="%s"></span>', esc_attr__('Add new logic rule', 'quform-mailchimp'));
-        $output .= sprintf('<span class="qfb-small-remove-button fa fa-trash" title="%s"></span>', esc_attr__('Remove logic rule', 'quform-mailchimp'));
-        $output .= '</div>';
-
-        return $output;
     }
 }

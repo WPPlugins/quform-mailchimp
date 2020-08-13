@@ -3,7 +3,7 @@
  *
  * Mailchimp integrations list module
  *
- * @copyright Copyright (c) 2018 ThemeCatcher (https://www.themecatcher.net)
+ * @copyright Copyright (c) 2009-2020 ThemeCatcher (https://www.themecatcher.net)
  */
 
 /* globals jQuery, quformMailchimpIntegrationsListL10n, quformCoreL10n */

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright Copyright (c) 2009-2018 ThemeCatcher (https://www.themecatcher.net)
+ * @copyright Copyright (c) 2009-2020 ThemeCatcher (https://www.themecatcher.net)
  */
 
 class Quform_Mailchimp_Permissions
@@ -13,7 +13,25 @@ class Quform_Mailchimp_Permissions
      */
     public function getAllCapabilities()
     {
-        return apply_filters('quform_mailchimp_capabilities', array(
+        return apply_filters('quform_mailchimp_all_capabilities', array(
+            'quform_mailchimp_list_integrations',
+            'quform_mailchimp_add_integrations',
+            'quform_mailchimp_edit_integrations',
+            'quform_mailchimp_delete_integrations',
+            'quform_mailchimp_settings'
+        ));
+    }
+
+    /**
+     * Get the list of all plugin capabilities (with descriptions)
+     *
+     * Due to a conflict with WPML, this needs to be separate from getAllCapabilities.
+     *
+     * @return array
+     */
+    public function getAllCapabilitiesWithDescriptions()
+    {
+        return apply_filters('quform_mailchimp_all_capabilities_with_descriptions', array(
             'quform_mailchimp_list_integrations' => __('List Integrations', 'quform-mailchimp'),
             'quform_mailchimp_add_integrations' => __('Add Integrations', 'quform-mailchimp'),
             'quform_mailchimp_edit_integrations' => __('Edit Integrations', 'quform-mailchimp'),
@@ -30,9 +48,7 @@ class Quform_Mailchimp_Permissions
         $role = get_role('administrator');
 
         if ( ! empty($role)) {
-            $caps = array_keys($this->getAllCapabilities());
-
-            foreach ($caps as $cap) {
+            foreach ($this->getAllCapabilities() as $cap) {
                 $role->add_cap($cap);
             }
         }
@@ -49,7 +65,7 @@ class Quform_Mailchimp_Permissions
      */
     public function update(array $permissions)
     {
-        $caps = array_keys($this->getAllCapabilities());
+        $caps = $this->getAllCapabilities();
 
         /* @var $wp_roles WP_Roles */
         global $wp_roles;
@@ -83,7 +99,7 @@ class Quform_Mailchimp_Permissions
      */
     public function uninstall()
     {
-        $caps = array_keys($this->getAllCapabilities());
+        $caps = $this->getAllCapabilities();
 
         /* @var $wp_roles WP_Roles */
         global $wp_roles;
