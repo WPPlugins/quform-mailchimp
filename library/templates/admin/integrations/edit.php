@@ -21,7 +21,7 @@
         <input type="password" class="qfb-hidden"><!-- Stop Chrome 34+ autofilling -->
 
         <div class="qfb-fixed-buttons">
-            <div id="qfb-fixed-save-button" class="qfb-animated-save-button" title="<?php esc_attr_e('Save', 'quform-mailchimp'); ?>"><i class="fa fa-floppy-o"></i></div>
+            <div id="qfb-fixed-save-button" class="qfb-animated-save-button" title="<?php esc_attr_e('Save', 'quform-mailchimp'); ?>"><i class="<?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-floppy-o')); ?>"></i></div>
         </div>
 
         <div class="qfb-settings">
@@ -30,7 +30,7 @@
                 <div class="qfb-setting-label"><label for="qfb_mc_integration_name"><?php esc_html_e('Name', 'quform-mailchimp'); ?><span class="qfb-required">*</span></label></div>
                 <div class="qfb-setting-inner">
                     <div class="qfb-setting-input">
-                        <input type="text" id="qfb_mc_integration_name" value="<?php echo Quform::escape($integrationBuilder->getIntegrationConfigValue($integration, 'name')) ?>">
+                        <input type="text" id="qfb_mc_integration_name" value="<?php echo Quform::escape($integrationBuilder->getIntegrationConfigValue($integration, 'name')); ?>">
                         <p class="qfb-description"><?php esc_html_e('Enter a name to help you identify the integration.', 'quform-mailchimp'); ?></p>
                     </div>
                 </div>
@@ -54,7 +54,7 @@
                         <select id="qfb_mc_integration_form">
                             <option value=""><?php esc_html_e('Please select', 'quform-mailchimp'); ?></option>
                             <?php foreach ($forms as $id => $name) : ?>
-                                <option value="<?php echo Quform::escape($id); ?>" <?php selected($integrationBuilder->getIntegrationConfigValue($integration, 'formId'), $id) ?>><?php echo Quform::escape($name); ?></option>
+                                <option value="<?php echo Quform::escape($id); ?>" <?php selected($integrationBuilder->getIntegrationConfigValue($integration, 'formId'), $id); ?>><?php echo Quform::escape($name); ?></option>
                             <?php endforeach; ?>
                         </select>
                         <p class="qfb-description"><?php esc_html_e('Choose the form to add contacts from.', 'quform-mailchimp'); ?></p>
@@ -64,7 +64,7 @@
 
             <div class="qfb-setting">
                 <div class="qfb-setting-label">
-                    <div id="qfb-mc-integration-list-sync" class="qfb-button qfb-icon-button" title="<?php esc_attr_e('Refresh the available lists', 'quform-mailchimp'); ?>"><i class="fa fa-refresh"></i></div>
+                    <div id="qfb-mc-integration-list-sync" class="qfb-button qfb-icon-button" title="<?php esc_attr_e('Refresh the available lists', 'quform-mailchimp'); ?>"><i class="<?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-refresh')); ?>"></i></div>
                     <label for="qfb_mc_integration_list"><?php esc_html_e('List', 'quform-mailchimp'); ?><span class="qfb-required">*</span></label>
                 </div>
                 <div class="qfb-setting-inner">
@@ -83,7 +83,7 @@
 
             <div class="qfb-setting">
                 <div class="qfb-setting-label">
-                    <div id="qfb-mc-integration-email-sync" class="qfb-button qfb-icon-button" title="<?php esc_attr_e('Refresh the available email address fields', 'quform-mailchimp'); ?>"><i class="fa fa-refresh"></i></div>
+                    <div id="qfb-mc-integration-email-sync" class="qfb-button qfb-icon-button" title="<?php esc_attr_e('Refresh the available email address fields', 'quform-mailchimp'); ?>"><i class="<?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-refresh')); ?>"></i></div>
                     <label for="qfb_mc_integration_email_element"><?php esc_html_e('Email address field', 'quform-mailchimp'); ?><span class="qfb-required">*</span></label>
                 </div>
                 <div class="qfb-setting-inner">
@@ -113,7 +113,7 @@
 
             <div class="qfb-setting">
                 <div class="qfb-setting-label">
-                    <div id="qfb-mc-integration-merge-fields-sync" class="qfb-button qfb-icon-button" title="<?php esc_attr_e('Refresh the available merge field elements and tags', 'quform-mailchimp'); ?>"><i class="fa fa-refresh"></i></div>
+                    <div id="qfb-mc-integration-merge-fields-sync" class="qfb-button qfb-icon-button" title="<?php esc_attr_e('Refresh the available merge field elements and tags', 'quform-mailchimp'); ?>"><i class="<?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-refresh')); ?>"></i></div>
                     <label><?php esc_html_e('Merge fields', 'quform-mailchimp'); ?></label>
                     <div id="qfb-mc-merge-add-merge-field" class="qfb-button-green"><i class="mdi mdi-add_circle"></i><?php esc_html_e('Add merge field', 'quform-mailchimp'); ?></div>
                 </div>
@@ -132,7 +132,7 @@
 
             <div class="qfb-setting">
                 <div class="qfb-setting-label">
-                    <div id="qfb-mc-integration-groups-sync" class="qfb-button qfb-icon-button" title="<?php esc_attr_e('Refresh the available groups', 'quform-mailchimp'); ?>"><i class="fa fa-refresh"></i></div>
+                    <div id="qfb-mc-integration-groups-sync" class="qfb-button qfb-icon-button" title="<?php esc_attr_e('Refresh the available groups', 'quform-mailchimp'); ?>"><i class="<?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-refresh')); ?>"></i></div>
                     <label for="qfb_mc_integration_groups"><?php esc_html_e('Groups', 'quform-mailchimp'); ?></label>
                 </div>
                 <div class="qfb-setting-inner">
@@ -162,7 +162,7 @@
 
             <div class="qfb-setting<?php echo ! $integrationBuilder->getIntegrationConfigValue($integration, 'logicEnabled') ? ' qfb-hidden' : ''; ?>">
                 <div class="qfb-setting-label">
-                    <div id="qfb-mc-integration-logic-sync" class="qfb-button qfb-icon-button" title="<?php esc_attr_e('Refresh the available elements', 'quform-mailchimp'); ?>"><i class="fa fa-refresh"></i></div>
+                    <div id="qfb-mc-integration-logic-sync" class="qfb-button qfb-icon-button" title="<?php esc_attr_e('Refresh the available elements', 'quform-mailchimp'); ?>"><i class="<?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-refresh')); ?>"></i></div>
                     <label><?php esc_html_e('Logic rules', 'quform-mailchimp'); ?></label>
                     <div class="qfb-add-logic-rule-wrap qfb-cf">
                         <a id="qfb-add-logic-rule" class="qfb-button-green"><i class="mdi mdi-add_circle"></i><?php esc_html_e('Add logic rule', 'quform-mailchimp'); ?></a>
@@ -192,7 +192,7 @@
             ?>
         </div>
 
-        <div class="qfb-save-settings-wrap qfb-cf"><span id="qfb-mc-save-integration" class="qfb-button-green"><i class="fa fa-floppy-o"></i> <?php esc_attr_e('Save', 'quform-mailchimp'); ?></span><span class="qfb-save-settings-loading"></span></div>
+        <div class="qfb-save-settings-wrap qfb-cf"><span id="qfb-mc-save-integration" class="qfb-button-green"><i class="<?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-floppy-o')); ?>"></i> <?php esc_attr_e('Save', 'quform-mailchimp'); ?></span><span class="qfb-save-settings-loading"></span></div>
 
     </form>
     <script>

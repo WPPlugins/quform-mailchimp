@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) exit;
         <input type="submit" class="qfb-hidden"><!-- Prevent enter key submitting the form -->
 
         <div class="qfb-fixed-buttons">
-            <div id="qfb-fixed-save-button" class="qfb-animated-save-button" title="<?php esc_attr_e('Save', 'quform-mailchimp'); ?>"><i class="fa fa-floppy-o"></i></div>
+            <div id="qfb-fixed-save-button" class="qfb-animated-save-button" title="<?php esc_attr_e('Save', 'quform-mailchimp'); ?>"><i class="<?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-floppy-o')); ?>"></i></div>
         </div>
 
         <div class="qfb-settings">
@@ -115,7 +115,7 @@ if (!defined('ABSPATH')) exit;
 
             </div>
 
-            <div class="qfb-settings-heading"><i class="fa fa-trash-o"></i> <?php esc_html_e('Uninstall Quform Mailchimp', 'quform-mailchimp'); ?></div>
+            <div class="qfb-settings-heading"><i class="<?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-trash-o')); ?>"></i><?php esc_html_e('Uninstall Quform Mailchimp', 'quform-mailchimp'); ?></div>
 
             <div class="qfb-setting">
 
@@ -155,7 +155,7 @@ if (!defined('ABSPATH')) exit;
 
         </div>
 
-        <div class="qfb-save-settings-wrap qfb-cf"><span id="qfb-mc-save-settings" class="qfb-button-green"><i class="fa fa-floppy-o"></i> <?php esc_attr_e('Save', 'quform-mailchimp'); ?></span><span class="qfb-save-settings-loading"></span></div>
+        <div class="qfb-save-settings-wrap qfb-cf"><span id="qfb-mc-save-settings" class="qfb-button-green"><i class="<?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-floppy-o')); ?>"></i> <?php esc_attr_e('Save', 'quform-mailchimp'); ?></span><span class="qfb-save-settings-loading"></span></div>
 
     </form>
 </div>

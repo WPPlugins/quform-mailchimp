@@ -927,15 +927,17 @@ var quform = (function (quform, $, editL10n, coreL10n) {
                 if (response.type === 'success') {
                     module.currentLogicSources = response.logicSources;
                     module.buildLogic([
-                            { text: editL10n.runThisIntegration, value: '1', selected: action },
-                            { text: editL10n.doNotRunThisIntegration, value: '0', selected: ! action }
+                            { text: editL10n.runThisIntegration, value: '1' },
+                            { text: editL10n.doNotRunThisIntegration, value: '0' }
                         ],
                         [
-                            { text: editL10n.ifAllOfTheseRulesMatch, value: 'all', selected: match === 'all' },
-                            { text: editL10n.ifAnyOfTheseRulesMatch, value: 'any', selected: match === 'any' }
+                            { text: editL10n.ifAllOfTheseRulesMatch, value: 'all' },
+                            { text: editL10n.ifAnyOfTheseRulesMatch, value: 'any' }
                         ],
                         rules,
-                        c.get('#qfb-mc-logic')
+                        c.get('#qfb-mc-logic'),
+                        action ? '1' : '0',
+                        match
                     );
                 } else {
                     module.onSyncLogicFail(response.message);
@@ -958,12 +960,14 @@ var quform = (function (quform, $, editL10n, coreL10n) {
         /**
          * Build the HTML for the given logic
          *
-         * @param  {array}   actions  The array of logic action options
-         * @param  {array}   matches  The array of logic match options
-         * @param  {array}   rules    The logic rules
-         * @param  {jQuery}  $logic   The jQuery object for the wrapper of the logic
+         * @param  {array}   actions         The array of logic action options
+         * @param  {array}   matches         The array of logic match options
+         * @param  {array}   rules           The logic rules
+         * @param  {jQuery}  $logic          The jQuery object for the wrapper of the logic
+         * @param  {string}  selectedAction  The selected action
+         * @param  {string}  selectedMatch   The selected match
          */
-        buildLogic: function (actions, matches, rules, $logic) {
+        buildLogic: function (actions, matches, rules, $logic, selectedAction, selectedMatch) {
             // If there are no logic elements, display a message and return
             if (module.currentLogicSources.length === 0) {
                 $logic.html(module.buildMessageBox(editL10n.noLogicElements, 'warning'));
@@ -984,6 +988,7 @@ var quform = (function (quform, $, editL10n, coreL10n) {
                     $actions.append($('<option>', actions[i]));
                 }
 
+                core.setSelectVal($actions, selectedAction);
                 $logicTop.append($logicTopLeft.append($actions));
             }
 
@@ -993,6 +998,7 @@ var quform = (function (quform, $, editL10n, coreL10n) {
                 $matches.append($('<option>', matches[j]));
             }
 
+            core.setSelectVal($matches, selectedMatch);
             $logicTop.append($logicTopRight.append($matches));
 
             $logic.append($logicTop);

@@ -4,7 +4,7 @@
  * Plugin Name: Quform Mailchimp
  * Plugin URI: https://www.quform.com
  * Description: Easily add contacts to Mailchimp from Quform forms.
- * Version: 1.0.4
+ * Version: 1.1.0
  * Author: ThemeCatcher
  * Author URI: https://www.themecatcher.net
  * Text Domain: quform-mailchimp
@@ -15,7 +15,7 @@ if ( ! defined('ABSPATH')) {
     exit;
 }
 
-define('QUFORM_MAILCHIMP_VERSION', '1.0.4');
+define('QUFORM_MAILCHIMP_VERSION', '1.1.0');
 define('QUFORM_MAILCHIMP_PATH', dirname(__FILE__));
 define('QUFORM_MAILCHIMP_NAME', basename(QUFORM_MAILCHIMP_PATH));
 define('QUFORM_MAILCHIMP_BASENAME', QUFORM_MAILCHIMP_NAME . '/' . basename(__FILE__));

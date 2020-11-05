@@ -591,7 +591,7 @@ class Quform_Mailchimp_Integration_Builder
 
         $api = new Quform_Mailchimp_Client($apiKey);
         $endpoint = sprintf('lists/%s/merge-fields', $listId);
-        $response = $api->get($endpoint);
+        $response = $api->get($endpoint, array('count' => 1000));
 
         if (is_wp_error($response)) {
             wp_send_json(array(
@@ -647,19 +647,20 @@ class Quform_Mailchimp_Integration_Builder
      */
     public function getMergeFieldHtml()
     {
-        ob_start(); ?>
+        ob_start();
+        ?>
         <div class="qfb-mc-merge-field qfb-box">
             <div class="qfb-mc-merge-field-columns qfb-cf">
                 <div class="qfb-mc-merge-field-column qfb-mc-merge-field-column-tag"></div>
                 <div class="qfb-mc-merge-field-column qfb-mc-merge-field-column-value">
                     <div class="qfb-mc-input-variable">
                         <input type="text" class="qfb-mc-merge-field-value" placeholder="<?php esc_attr_e('Select a value', 'quform-mailchimp'); ?>">
-                        <span class="qfb-mc-insert-variable" title="<?php esc_attr_e('Insert variable...', 'quform-mailchimp'); ?>"><i class="fa fa-code"></i></span>
+                        <span class="qfb-mc-insert-variable" title="<?php esc_attr_e('Insert variable...', 'quform-mailchimp'); ?>"><i class="<?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-code')); ?>"></i></span>
                     </div>
                 </div>
             </div>
             <span class="qfb-small-add-button mdi mdi-add_circle" title="<?php esc_attr_e('Add new merge field', 'quform-mailchimp'); ?>"></span>
-            <span class="qfb-small-remove-button fa fa-trash" title="<?php esc_attr_e('Remove merge field', 'quform-mailchimp'); ?>"></span>
+            <span class="qfb-small-remove-button <?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-trash')); ?>" title="<?php esc_attr_e('Remove merge field', 'quform-mailchimp'); ?>"></span>
         </div>
         <?php
         return ob_get_clean();
@@ -672,17 +673,19 @@ class Quform_Mailchimp_Integration_Builder
      */
     public function getLogicRuleHtml()
     {
-        $output = '<div class="qfb-logic-rule qfb-box">';
-        $output .= '<div class="qfb-logic-rule-columns qfb-cf">';
-        $output .= '<div class="qfb-logic-rule-column qfb-logic-rule-column-element"></div>';
-        $output .= '<div class="qfb-logic-rule-column qfb-logic-rule-column-operator"></div>';
-        $output .= '<div class="qfb-logic-rule-column qfb-logic-rule-column-value"></div>';
-        $output .= '</div>';
-        $output .= sprintf('<span class="qfb-small-add-button mdi mdi-add_circle" title="%s"></span>', esc_attr__('Add new logic rule', 'quform-mailchimp'));
-        $output .= sprintf('<span class="qfb-small-remove-button fa fa-trash" title="%s"></span>', esc_attr__('Remove logic rule', 'quform-mailchimp'));
-        $output .= '</div>';
-
-        return $output;
+        ob_start();
+        ?>
+        <div class="qfb-logic-rule qfb-box">
+            <div class="qfb-logic-rule-columns qfb-cf">
+                <div class="qfb-logic-rule-column qfb-logic-rule-column-element"></div>
+                <div class="qfb-logic-rule-column qfb-logic-rule-column-operator"></div>
+                <div class="qfb-logic-rule-column qfb-logic-rule-column-value"></div>
+            </div>
+            <span class="qfb-small-add-button mdi mdi-add_circle" title="<?php esc_attr_e('Add new logic rule', 'quform-mailchimp'); ?>"></span>
+            <span class="qfb-small-remove-button <?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-trash')); ?>" title="<?php esc_attr_e('Remove logic rule', 'quform-mailchimp'); ?>"></span>
+        </div>
+        <?php
+        return ob_get_clean();
     }
 
     /**
@@ -706,6 +709,7 @@ class Quform_Mailchimp_Integration_Builder
                     '{datetime}' => __('DateTime', 'quform-mailchimp'),
                     '{site_title}' => __('Site Title', 'quform-mailchimp'),
                     '{site_tagline}' => __('Site Description', 'quform-mailchimp'),
+                    '{uniqid}' => __('Random Unique ID', 'quform-mailchimp'),
                     '{entry_id}' => __('Entry ID', 'quform-mailchimp'),
                     '{form_name}' => __('Form Name', 'quform-mailchimp'),
                     '{all_form_data}' => __('All Form Data', 'quform-mailchimp'),

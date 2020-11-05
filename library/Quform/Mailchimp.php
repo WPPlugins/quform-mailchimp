@@ -55,4 +55,20 @@ class Quform_Mailchimp
     {
         return Quform::pathExtra(self::url('admin'), $path);
     }
+
+    /**
+     * Get the classes for the given icon
+     *
+     * In Quform 2.13.0 the icon classes changed from 'fa' to 'qfb-icon', so we support both here.
+     *
+     * @param   string  $icon
+     * @return  string
+     */
+    public static function icon($icon) {
+        if (version_compare(QUFORM_VERSION, '2.13.0', '<')) {
+            $icon = preg_replace('/qfb-icon qfb-icon-/', 'fa fa-', $icon);
+        }
+
+        return $icon;
+    }
 }
