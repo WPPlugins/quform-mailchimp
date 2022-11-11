@@ -3,8 +3,8 @@ Contributors: ThemeCatcher
 Donate link: https://www.themecatcher.net/#buy-us-a-coffee
 Tags: mailchimp, form builder, email marketing, forms, quform, gdpr
 Requires at least: 4.6
-Tested up to: 5.5
-Stable tag: 1.1.0
+Tested up to: 6.1
+Stable tag: 1.2.0
 Requires PHP: 5.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -52,6 +52,9 @@ Upload the Quform Mailchimp plugin to your site. Activate it, then configure the
 For full instructions please see our [Mailchimp integration guide](https://support.themecatcher.net/quform-wordpress-v2/guides/integration/mailchimp).
 
 == Changelog ==
+
+= 1.2.0 =
+* Added a Tags option to apply tags to contacts
 
 = 1.1.0 =
 * Added the {uniqid} variable to the insert variable menu

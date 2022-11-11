@@ -200,6 +200,7 @@ var quform = (function (quform, $, editL10n, coreL10n) {
             });
 
             module.integration.groups = c.get('#qfb_mc_integration_groups').val() || [];
+            module.integration.tags = c.get('#qfb_mc_integration_tags').val();
             module.integration.logicEnabled = c.get('#qfb_mc_integration_logic_enabled').is(':checked');
             module.integration.logicAction = c.get('#qfb-mc-logic').find('.qfb-logic-action').val() !== '0';
             module.integration.logicMatch = c.get('#qfb-mc-logic').find('.qfb-logic-match').val() || 'all';

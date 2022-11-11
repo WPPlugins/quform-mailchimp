@@ -150,6 +150,16 @@
             </div>
 
             <div class="qfb-setting">
+                <div class="qfb-setting-label"><label for="qfb_mc_integration_tags"><?php esc_html_e('Tags', 'quform-mailchimp'); ?></label></div>
+                <div class="qfb-setting-inner">
+                    <div class="qfb-setting-input">
+                        <input type="text" id="qfb_mc_integration_tags" value="<?php echo Quform::escape($integrationBuilder->getIntegrationConfigValue($integration, 'tags')); ?>">
+                        <p class="qfb-description"><?php esc_html_e('Enter a comma-separated list of tags to apply to the contact.', 'quform-mailchimp'); ?></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qfb-setting">
                 <div class="qfb-setting-label"><label for="qfb_mc_integration_logic_enabled"><?php esc_html_e('Enable conditional logic', 'quform-mailchimp'); ?></label></div>
                 <div class="qfb-setting-inner">
                     <div class="qfb-setting-input">

@@ -95,6 +95,28 @@ class Quform_Mailchimp_Integration
                 $api->patch($endpoint, array('status' => $this->config('doubleOptIn') ? 'pending' : 'subscribed'));
             }
         }
+
+        $tags = $this->config('tags');
+
+        if (Quform::isNonEmptyString($tags)) {
+            $tags = explode(',', $tags);
+            $data = [];
+
+            foreach ($tags as $tag) {
+                $tag = trim($tag);
+
+                if (Quform::isNonEmptyString($tag)) {
+                    $data[] = array(
+                        'name' => $tag,
+                        'status' => 'active'
+                    );
+                }
+            }
+
+            if (count($data)) {
+                $api->post($endpoint . '/tags', array('tags' => $data));
+            }
+        }
     }
 
     /**
@@ -194,6 +216,7 @@ class Quform_Mailchimp_Integration
             'doubleOptIn' => false,
             'mergeFields' => array(),
             'groups' => array(),
+            'tags' => '',
             'logicEnabled' => false,
             'logicAction' => true,
             'logicMatch' => 'all',

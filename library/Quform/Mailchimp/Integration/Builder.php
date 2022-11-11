@@ -209,6 +209,7 @@ class Quform_Mailchimp_Integration_Builder
         $config['emailElement'] = isset($config['emailElement']) && is_string($config['emailElement']) ? sanitize_text_field($config['emailElement']) : '';
         $config['mergeFields'] = isset($config['mergeFields']) && is_array($config['mergeFields']) ? $this->sanitizeMergeFields($config['mergeFields']) : array();
         $config['groups'] = isset($config['groups']) && is_array($config['groups']) ? $this->sanitizeGroups($config['groups']) : array();
+        $config['tags'] = isset($config['tags']) && is_string($config['tags']) ? sanitize_text_field($config['tags']) : '';
         $config['logicEnabled'] = isset($config['logicEnabled']) && is_bool($config['logicEnabled']) ? $config['logicEnabled'] : false;
         $config['logicAction'] = isset($config['logicAction']) && is_bool($config['logicAction']) ? $config['logicAction'] : true;
         $config['logicMatch'] = isset($config['logicMatch']) && is_string($config['logicMatch']) ? sanitize_text_field($config['logicMatch']) : 'all';
