@@ -3,6 +3,7 @@
 /** @var Quform_Mailchimp_Integration_Builder $integrationBuilder */
 /** @var array $integration */
 /** @var array $forms */
+/** @var string $mdiPrefix */
 ?><div class="qfb qfb-cf">
     <?php
         echo $page->getMessagesHtml();
@@ -115,7 +116,7 @@
                 <div class="qfb-setting-label">
                     <div id="qfb-mc-integration-merge-fields-sync" class="qfb-button qfb-icon-button" title="<?php esc_attr_e('Refresh the available merge field elements and tags', 'quform-mailchimp'); ?>"><i class="<?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-refresh')); ?>"></i></div>
                     <label><?php esc_html_e('Merge fields', 'quform-mailchimp'); ?></label>
-                    <div id="qfb-mc-merge-add-merge-field" class="qfb-button-green"><i class="mdi mdi-add_circle"></i><?php esc_html_e('Add merge field', 'quform-mailchimp'); ?></div>
+                    <div id="qfb-mc-merge-add-merge-field" class="qfb-button-green"><i class="<?php echo esc_attr("$mdiPrefix $mdiPrefix"); ?>-add_circle"></i><?php esc_html_e('Add merge field', 'quform-mailchimp'); ?></div>
                 </div>
                 <div class="qfb-setting-inner">
                     <div class="qfb-setting-input">
@@ -175,7 +176,7 @@
                     <div id="qfb-mc-integration-logic-sync" class="qfb-button qfb-icon-button" title="<?php esc_attr_e('Refresh the available elements', 'quform-mailchimp'); ?>"><i class="<?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-refresh')); ?>"></i></div>
                     <label><?php esc_html_e('Logic rules', 'quform-mailchimp'); ?></label>
                     <div class="qfb-add-logic-rule-wrap qfb-cf">
-                        <a id="qfb-add-logic-rule" class="qfb-button-green"><i class="mdi mdi-add_circle"></i><?php esc_html_e('Add logic rule', 'quform-mailchimp'); ?></a>
+                        <a id="qfb-add-logic-rule" class="qfb-button-green"><i class="<?php echo esc_attr("$mdiPrefix $mdiPrefix"); ?>-add_circle"></i><?php esc_html_e('Add logic rule', 'quform-mailchimp'); ?></a>
                     </div>
                 </div>
                 <div class="qfb-setting-inner">

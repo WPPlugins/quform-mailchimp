@@ -85,7 +85,7 @@ class Quform_Mailchimp_Admin_Page_Integrations_List extends Quform_Mailchimp_Adm
             $this->addMessage(
                 'info',
                 sprintf(
-                    /* translators: %1$s = open link tag, %2$s = close link tag */
+                    /* translators: %1$s: open link tag, %2$s: close link tag */
                     __('Please verify a Mailchimp API key on the %1$splugin settings page%2$s.', 'quform-mailchimp'),
                     sprintf('<a href="%s">', esc_url(admin_url('admin.php?page=quform.mailchimp&sp=settings'))),
                     '</a>'
@@ -102,7 +102,8 @@ class Quform_Mailchimp_Admin_Page_Integrations_List extends Quform_Mailchimp_Adm
 
         $this->view->with(array(
             'table' => $this->table,
-            'perPage' => $perPage
+            'perPage' => $perPage,
+            'mdiPrefix' => apply_filters('quform_mailchimp_mdi_icon_prefix', 'qfb-mdi'),
         ));
 
         add_filter('removable_query_args', array($this, 'removableQueryArgs'));
@@ -388,37 +389,37 @@ class Quform_Mailchimp_Admin_Page_Integrations_List extends Quform_Mailchimp_Adm
     {
         $activated = (int) Quform::get($_GET, 'activated');
         if ($activated > 0) {
-            /* translators: %s the number of integrations */
+            /* translators: %s: the number of integrations */
             $this->addMessage('success', sprintf(_n('%s integration activated', '%s integrations activated', $activated, 'quform-mailchimp'), number_format_i18n($activated)));
         }
 
         $deactivated = (int) Quform::get($_GET, 'deactivated');
         if ($deactivated > 0) {
-            /* translators: %s the number of integrations */
+            /* translators: %s: the number of integrations */
             $this->addMessage('success', sprintf(_n('%s integration deactivated', '%s integrations deactivated', $deactivated, 'quform-mailchimp'), number_format_i18n($deactivated)));
         }
 
         $duplicated = (int) Quform::get($_GET, 'duplicated');
         if ($duplicated > 0) {
-            /* translators: %s the number of integrations */
+            /* translators: %s: the number of integrations */
             $this->addMessage('success', sprintf(_n('%s integration duplicated', '%s integrations duplicated', $duplicated, 'quform-mailchimp'), number_format_i18n($duplicated)));
         }
 
         $trashed = (int) Quform::get($_GET, 'trashed');
         if ($trashed > 0) {
-            /* translators: %s the number of integrations */
+            /* translators: %s: the number of integrations */
             $this->addMessage('success', sprintf(_n('%s integration moved to the Trash', '%s integrations moved to the Trash', $trashed, 'quform-mailchimp'), number_format_i18n($trashed)));
         }
 
         $untrashed = (int) Quform::get($_GET, 'untrashed');
         if ($untrashed > 0) {
-            /* translators: %s the number of integrations */
+            /* translators: %s: the number of integrations */
             $this->addMessage('success', sprintf(_n('%s integration restored', '%s integrations restored', $untrashed, 'quform-mailchimp'), number_format_i18n($untrashed)));
         }
 
         $deleted = (int) Quform::get($_GET, 'deleted');
         if ($deleted > 0) {
-            /* translators: %s the number of integrations */
+            /* translators: %s: the number of integrations */
             $this->addMessage('success', sprintf(_n('%s integration deleted', '%s integrations deleted', $deleted, 'quform-mailchimp'), number_format_i18n($deleted)));
         }
 
@@ -470,7 +471,7 @@ class Quform_Mailchimp_Admin_Page_Integrations_List extends Quform_Mailchimp_Adm
     {
         $extra[40] = sprintf('<div class="qfb-nav-item qfb-nav-page-info"><i class="qfb-nav-page-icon qfb-nav-mailchimp-icon"></i><span class="qfb-nav-page-title">%s</span></div>', esc_html__('Mailchimp Integrations', 'quform-mailchimp'));
 
-        $extra[50] = '<div class="qfb-nav-item qfb-nav-item-right"><a id="qfb-show-mc-integration-table-settings" class="qfb-nav-item-link"><i class="mdi mdi-settings"></i></a></div>';
+        $extra[50] = sprintf('<div class="qfb-nav-item qfb-nav-item-right"><a id="qfb-show-mc-integration-table-settings" class="qfb-nav-item-link"><i class="%1$s %1$s-settings"></i></a></div>', esc_attr(apply_filters('quform_mailchimp_mdi_icon_prefix', 'qfb-mdi')));
 
         return parent::getNavHtml($currentForm, $extra);
     }

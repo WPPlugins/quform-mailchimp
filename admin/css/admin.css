@@ -10,6 +10,18 @@
         background-size: auto 28px;
     }
 }
+/* Legacy icon fixes */
+.qfb .mdi {
+    font-size: inherit;
+    line-height: inherit;
+}
+.qfb-tabs-nav > li a .mdi {
+    font-size: 16px;
+    vertical-align: bottom;
+}
+.qfb-settings-heading > i.mdi {
+    font-size: 140%;
+}
 /* Sub nav */
 .quform_mailchimp_admin_page_integrations_list .qfb-tabs-nav-mailchimp-integrations a,
 .quform_mailchimp_admin_page_integrations_list .qfb-tabs-nav-mailchimp-integrations a:hover,

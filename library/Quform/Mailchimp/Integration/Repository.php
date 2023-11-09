@@ -451,7 +451,7 @@ class Quform_Mailchimp_Integration_Repository
             }
 
             $config['active'] = true;
-            /* translators: %s = the original integration name */
+            /* translators: %s: the original integration name */
             $config['name'] = sprintf(_x('%s duplicate', 'integration name duplicate', 'quform-mailchimp'), $config['name']);
 
             $config = $this->add($config);

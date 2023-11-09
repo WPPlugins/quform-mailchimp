@@ -49,7 +49,7 @@ class Quform_Mailchimp_Admin_Page_Integrations_Edit extends Quform_Mailchimp_Adm
 
     protected function enqueueStyles()
     {
-        wp_enqueue_style('select2', Quform::url('css/select2.min.css'), array(), '4.0.6-rc.1');
+        wp_enqueue_style('quform-select2', Quform::url('css/select2.min.css'), array(), '4.0.13');
 
         parent::enqueueStyles();
 
@@ -58,11 +58,11 @@ class Quform_Mailchimp_Admin_Page_Integrations_Edit extends Quform_Mailchimp_Adm
 
     protected function enqueueScripts()
     {
-        wp_enqueue_script('select2', Quform::url('js/select2.min.js'), array('jquery'), '4.0.6-rc.1', true);
+        wp_enqueue_script('quform-select2', Quform::url('js/select2.min.js'), array('jquery'), '4.0.13', true);
 
         parent::enqueueScripts();
 
-        wp_enqueue_script('quform-mc-integrations-edit', Quform_Mailchimp::adminUrl('js/integrations.edit.min.js'), array('jquery', 'select2'), QUFORM_MAILCHIMP_VERSION, true);
+        wp_enqueue_script('quform-mc-integrations-edit', Quform_Mailchimp::adminUrl('js/integrations.edit.min.js'), array('jquery', 'quform-select2'), QUFORM_MAILCHIMP_VERSION, true);
 
         wp_localize_script('quform-mc-integrations-edit', 'quformMailchimpIntegrationsEditL10n', array(
             'unsavedChanges' => __('You have unsaved changes.', 'quform-mailchimp'),
@@ -83,7 +83,8 @@ class Quform_Mailchimp_Admin_Page_Integrations_Edit extends Quform_Mailchimp_Adm
             'noLogicElements' => __('There are no elements available to use for logic rules.', 'quform-mailchimp'),
             'noLogicRules' => __('There are no logic rules yet, click "Add logic rule" to add one.', 'quform-mailchimp'),
             'logicRuleHtml' => $this->integrationBuilder->getLogicRuleHtml(),
-            'adminLabelElementId' => __('%1$s (%2$s)', 'quform-mailchimp'), /* translators: %1$s = element admin label, %2$s = element unique ID */
+            /* translators: %1$s: element admin label, %2$s: element unique ID */
+            'adminLabelElementId' => __('%1$s (%2$s)', 'quform-mailchimp'),
             'is' => __('is', 'quform-mailchimp'),
             'isNot' => __('is not', 'quform-mailchimp'),
             'isEmpty' => __('is empty', 'quform-mailchimp'),
@@ -120,14 +121,15 @@ class Quform_Mailchimp_Admin_Page_Integrations_Edit extends Quform_Mailchimp_Adm
         $forms = $this->repository->formsToSelectArray(null, $orderBy, $order);
 
         if ( ! Quform::isNonEmptyString($this->options->get('apiKey'))) {
-            /* translators: %1$s = open link tag, %2$s = close link tag */
+            /* translators: %1$s: open link tag, %2$s: close link tag */
             $this->addMessage('error', '<strong>' . sprintf(esc_html__('The integration will not function until a Mailchimp API key is verified on the %1$splugin settings page%2$s.', 'quform-mailchimp'), '<a href="' . esc_url(admin_url('admin.php?page=quform.mailchimp&sp=settings')) .'">', '</a>') . '</strong>');
         }
 
         $this->view->with(array(
             'integrationBuilder' => $this->integrationBuilder,
             'integration' => $config,
-            'forms' => $forms
+            'forms' => $forms,
+            'mdiPrefix' => apply_filters('quform_mailchimp_mdi_icon_prefix', 'qfb-mdi'),
         ));
     }
 

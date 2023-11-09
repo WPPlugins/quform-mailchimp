@@ -27,6 +27,7 @@ class Quform_Mailchimp_Dispatcher
             add_filter('admin_title', array($container['mailchimpAdminPageController'], 'setAdminTitle'));
             add_filter('admin_body_class', array($container['mailchimpAdminPageController'], 'addBodyClass'));
             add_action('admin_enqueue_scripts', array($container['mailchimpAdminPageController'], 'enqueueAssets'));
+            add_filter('quform_mailchimp_mdi_icon_prefix', array($container['mailchimpAdminPageController'], 'mdiIconPrefix'));
 
             // Integrations
             add_action('wp_ajax_quform_mc_save_integrations_table_settings', array($container['mailchimpIntegrationsListSettings'], 'save'));

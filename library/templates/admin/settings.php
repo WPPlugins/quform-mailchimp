@@ -1,9 +1,10 @@
 <?php
 if (!defined('ABSPATH')) exit;
-/* @var Quform_Mailchimp_Admin_Page_Settings $page */
-/* @var Quform_Mailchimp_Options $options */
-/* @var array $caps */
-/* @var array $roles */
+/** @var Quform_Mailchimp_Admin_Page_Settings $page */
+/** @var Quform_Mailchimp_Options $options */
+/** @var array $caps */
+/** @var array $roles */
+/** @var string $mdiPrefix */
 ?><div class="qfb qfb-cf">
 
     <?php
@@ -26,7 +27,7 @@ if (!defined('ABSPATH')) exit;
 
         <div class="qfb-settings">
 
-            <div class="qfb-settings-heading"><i class="mdi mdi-power_settings_new"></i><?php esc_html_e('Enable Mailchimp integrations', 'quform-mailchimp'); ?></div>
+            <div class="qfb-settings-heading"><i class="<?php echo esc_attr("$mdiPrefix $mdiPrefix"); ?>-power_settings_new"></i><?php esc_html_e('Enable Mailchimp integrations', 'quform-mailchimp'); ?></div>
 
             <div class="qfb-setting">
                 <div class="qfb-setting-label"><label for="qfb_mc_enabled"><?php esc_html_e('Enabled', 'quform-mailchimp'); ?></label></div>
@@ -39,7 +40,7 @@ if (!defined('ABSPATH')) exit;
                 </div>
             </div>
 
-            <div class="qfb-settings-heading"><i class="mdi mdi-vpn_key"></i><?php esc_html_e('Mailchimp API key', 'quform-mailchimp'); ?></div>
+            <div class="qfb-settings-heading"><i class="<?php echo esc_attr("$mdiPrefix $mdiPrefix"); ?>-vpn_key"></i><?php esc_html_e('Mailchimp API key', 'quform-mailchimp'); ?></div>
 
             <div class="qfb-setting">
                 <div class="qfb-setting-label"><label><?php esc_html_e('API key status', 'quform-mailchimp'); ?></label></div>
@@ -65,7 +66,7 @@ if (!defined('ABSPATH')) exit;
                         <p class="qfb-description">
                             <?php
                                 printf(
-                                    /* translators: %1$s = open link tag, %2$s = close link tag */
+                                    /* translators: %1$s: open link tag, %2$s: close link tag */
                                     esc_html__('Please enter your Mailchimp API key, you can get the key on %1$sthis page%2$s.', 'quform-mailchimp'),
                                     '<a href="https://admin.mailchimp.com/account/api-key-popup" target="_blank">',
                                     '</a>'
@@ -76,7 +77,7 @@ if (!defined('ABSPATH')) exit;
                 </div>
             </div>
 
-            <div class="qfb-settings-heading"><i class="mdi mdi-group_add"></i><?php esc_html_e('Permissions', 'quform-mailchimp'); ?></div>
+            <div class="qfb-settings-heading"><i class="<?php echo esc_attr("$mdiPrefix $mdiPrefix"); ?>-group_add"></i><?php esc_html_e('Permissions', 'quform-mailchimp'); ?></div>
 
             <p class="qfb-description qfb-below-heading"><?php esc_html_e('These options allow you to give permissions for other Roles to access parts of the plugin.', 'quform-mailchimp'); ?></p>
 
@@ -145,7 +146,7 @@ if (!defined('ABSPATH')) exit;
                             </div>
                         </div>
 
-                        <button type="button" id="qfb-mc-do-uninstall" class="qfb-button-green"><i class="mdi mdi-delete_forever"></i> <?php esc_attr_e('Uninstall', 'quform-mailchimp'); ?></button>
+                        <button type="button" id="qfb-mc-do-uninstall" class="qfb-button-green"><i class="<?php echo esc_attr("$mdiPrefix $mdiPrefix"); ?>-delete_forever"></i> <?php esc_attr_e('Uninstall', 'quform-mailchimp'); ?></button>
                         <span id="qfb-mc-uninstall-loading" class="qfb-loading-spinner"></span>
 
                     </div>

@@ -2,6 +2,7 @@
 /** @var Quform_Mailchimp_Admin_Page_Integrations_List $page */
 /** @var Quform_Mailchimp_Integration_List_Table $table */
 /** @var int $perPage */
+/** @var string $mdiPrefix */
 ?><div class="qfb qfb-cf">
     <?php
         echo $page->getMessagesHtml();
@@ -24,7 +25,7 @@
         <div id="qfb-mc-integrations-table-settings-inner" class="qfb-popup-content">
             <div class="qfb-settings">
 
-                <div class="qfb-settings-heading"><i class="mdi mdi-list"></i><?php esc_html_e('Table options', 'quform-mailchimp'); ?></div>
+                <div class="qfb-settings-heading"><i class="<?php echo esc_attr("$mdiPrefix $mdiPrefix"); ?>-list"></i><?php esc_html_e('Table options', 'quform-mailchimp'); ?></div>
 
                 <div class="qfb-setting">
                     <div class="qfb-setting-label">
@@ -41,8 +42,8 @@
         </div>
 
         <div class="qfb-popup-buttons">
-            <div class="qfb-popup-save-button"><i class="mdi mdi-check"></i></div>
-            <div class="qfb-popup-close-button"><i class="mdi mdi-close"></i></div>
+            <div class="qfb-popup-save-button"><i class="<?php echo esc_attr("$mdiPrefix $mdiPrefix"); ?>-check"></i></div>
+            <div class="qfb-popup-close-button"><i class="<?php echo esc_attr("$mdiPrefix $mdiPrefix"); ?>-close"></i></div>
         </div>
 
         <div class="qfb-popup-overlay"></div>
@@ -66,7 +67,7 @@
 
                     <div class="qfb-setting">
                         <div class="qfb-add-new-mc-integration-buttons qfb-cf">
-                            <div id="qfb-add-new-mc-integration-submit" class="qfb-button-green"><i class="mdi mdi-add_circle"></i><?php esc_html_e('Add Integration', 'quform-mailchimp'); ?></div>
+                            <div id="qfb-add-new-mc-integration-submit" class="qfb-button-green"><i class="<?php echo esc_attr("$mdiPrefix $mdiPrefix"); ?>-add_circle"></i><?php esc_html_e('Add Integration', 'quform-mailchimp'); ?></div>
                             <span id="qfb-add-new-mc-integration-loading" class="qfb-loading-spinner"></span>
                         </div>
                     </div>
@@ -76,7 +77,7 @@
         </div>
 
         <div class="qfb-popup-buttons">
-            <div class="qfb-popup-close-button"><i class="mdi mdi-close"></i></div>
+            <div class="qfb-popup-close-button"><i class="<?php echo esc_attr("$mdiPrefix $mdiPrefix"); ?>-close"></i></div>
         </div>
 
         <div class="qfb-popup-overlay"></div>

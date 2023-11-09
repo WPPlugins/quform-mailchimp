@@ -12,31 +12,34 @@ abstract class Quform_Mailchimp_Admin_Page extends Quform_Admin_Page
      */
     public function getSubNavHtml()
     {
+        $mdiPrefix = apply_filters('quform_mailchimp_mdi_icon_prefix', 'qfb-mdi');
+
         $links = array(
             array(
                 'cap' => 'quform_mailchimp_list_integrations',
                 'href' => admin_url('admin.php?page=quform.mailchimp'),
                 'class' => 'integrations',
                 'text' => __('Integrations', 'quform-mailchimp'),
-                'icon' => 'mdi mdi-view_stream'
+                'icon' => "$mdiPrefix $mdiPrefix-view_stream"
             ),
             array(
                 'cap' => 'quform_mailchimp_settings',
                 'href' => admin_url('admin.php?page=quform.mailchimp&sp=settings'),
                 'class' => 'settings',
                 'text' => __('Settings', 'quform-mailchimp'),
-                'icon' => 'mdi mdi-settings'
+                'icon' => "$mdiPrefix $mdiPrefix-settings"
             ),
             array(
                 'cap' => 'quform_mailchimp_add_integrations',
                 'href' => admin_url('admin.php?page=quform.mailchimp&sp=add'),
                 'class' => 'add-integration',
                 'text' => __('Add Integration', 'quform-mailchimp'),
-                'icon' => 'mdi mdi-add_circle'
+                'icon' => "$mdiPrefix $mdiPrefix-add_circle"
             )
         );
 
         $visible = array();
+
         foreach ($links as $link) {
             if (current_user_can($link['cap'])) {
                 $visible[] = $link;

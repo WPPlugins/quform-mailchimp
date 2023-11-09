@@ -80,7 +80,7 @@ class Quform_Mailchimp_Integration_Builder
             wp_send_json(array(
                 'type' => 'error',
                 'message' => wp_kses(sprintf(
-                    /* translators: %1$s = open link tag, %2$s = close link tag */
+                    /* translators: %1$s: open link tag, %2$s: close link tag */
                     __('Failed to insert into database, check the %1$serror log%2$s for more information', 'quform-mailchimp'),
                     '<a href="http://support.themecatcher.net/quform-wordpress-v2/guides/advanced/enabling-debug-logging">',
                     '</a>'
@@ -335,7 +335,7 @@ class Quform_Mailchimp_Integration_Builder
             wp_send_json(array(
                 'type'    => 'error',
                 'message' => wp_kses(sprintf(
-                    /* translators: %1$s = open link tag, %2$s = close link tag */
+                    /* translators: %1$s: open link tag, %2$s: close link tag */
                     __('Please verify a Mailchimp API key on the %1$splugin settings page%2$s.', 'quform-mailchimp'),
                     sprintf('<a href="%s">', esc_url(admin_url('admin.php?page=quform.mailchimp&sp=settings'))),
                     '</a>'
@@ -404,7 +404,7 @@ class Quform_Mailchimp_Integration_Builder
 
         foreach ($form->getRecursiveIterator() as $element) {
             if ($element instanceof Quform_Element_Email) {
-                /* translators: %1$s = element admin label, %2$s = element unique ID */
+                /* translators: %1$s: element admin label, %2$s: element unique ID */
                 $label = sprintf(__('%1$s (%2$s)', 'quform-mailchimp'), $element->getAdminLabel(), $element->getIdentifier());
 
                 $elements[] = array(
@@ -517,7 +517,7 @@ class Quform_Mailchimp_Integration_Builder
 
                         if ($part instanceof Quform_Element_Field) {
                             $namePartLabel = sprintf(
-                                /* translators: %1$s = element admin label, %2$s = name of the part */
+                                /* translators: %1$s: element admin label, %2$s: name of the part */
                                 __('%1$s [%2$s]', 'quform-mailchimp'),
                                 $element->getAdminLabel(),
                                 $this->getNameElementPartName($partKey)
@@ -582,7 +582,7 @@ class Quform_Mailchimp_Integration_Builder
             wp_send_json(array(
                 'type'    => 'error',
                 'message' => wp_kses(sprintf(
-                    /* translators: %1$s = open link tag, %2$s = close link tag */
+                    /* translators: %1$s: open link tag, %2$s: close link tag */
                     __('Please verify a Mailchimp API key on the %1$splugin settings page%2$s.', 'quform-mailchimp'),
                     sprintf('<a href="%s">', esc_url(admin_url('admin.php?page=quform.mailchimp&sp=settings'))),
                     '</a>'
@@ -629,7 +629,7 @@ class Quform_Mailchimp_Integration_Builder
         $tags = array();
 
         foreach ($data['merge_fields'] as $mergeField) {
-            /* translators: %1$s = merge field name, %2$s = merge field tag */
+            /* translators: %1$s: merge field name, %2$s: merge field tag */
             $label = sprintf(_x('%1$s (%2$s)', 'mailchimp merge field label', 'quform-mailchimp'), $mergeField['name'], $mergeField['tag']);
 
             $tags[] = array(
@@ -648,6 +648,8 @@ class Quform_Mailchimp_Integration_Builder
      */
     public function getMergeFieldHtml()
     {
+        $mdiPrefix = apply_filters('quform_mailchimp_mdi_icon_prefix', 'qfb-mdi');
+
         ob_start();
         ?>
         <div class="qfb-mc-merge-field qfb-box">
@@ -660,7 +662,7 @@ class Quform_Mailchimp_Integration_Builder
                     </div>
                 </div>
             </div>
-            <span class="qfb-small-add-button mdi mdi-add_circle" title="<?php esc_attr_e('Add new merge field', 'quform-mailchimp'); ?>"></span>
+            <span class="qfb-small-add-button <?php echo esc_attr("$mdiPrefix $mdiPrefix"); ?>-add_circle" title="<?php esc_attr_e('Add new merge field', 'quform-mailchimp'); ?>"></span>
             <span class="qfb-small-remove-button <?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-trash')); ?>" title="<?php esc_attr_e('Remove merge field', 'quform-mailchimp'); ?>"></span>
         </div>
         <?php
@@ -674,6 +676,8 @@ class Quform_Mailchimp_Integration_Builder
      */
     public function getLogicRuleHtml()
     {
+        $mdiPrefix = apply_filters('quform_mailchimp_mdi_icon_prefix', 'qfb-mdi');
+
         ob_start();
         ?>
         <div class="qfb-logic-rule qfb-box">
@@ -682,7 +686,7 @@ class Quform_Mailchimp_Integration_Builder
                 <div class="qfb-logic-rule-column qfb-logic-rule-column-operator"></div>
                 <div class="qfb-logic-rule-column qfb-logic-rule-column-value"></div>
             </div>
-            <span class="qfb-small-add-button mdi mdi-add_circle" title="<?php esc_attr_e('Add new logic rule', 'quform-mailchimp'); ?>"></span>
+            <span class="qfb-small-add-button <?php echo esc_attr("$mdiPrefix $mdiPrefix"); ?>-add_circle" title="<?php esc_attr_e('Add new logic rule', 'quform-mailchimp'); ?>"></span>
             <span class="qfb-small-remove-button <?php echo esc_attr(Quform_Mailchimp::icon('qfb-icon qfb-icon-trash')); ?>" title="<?php esc_attr_e('Remove logic rule', 'quform-mailchimp'); ?>"></span>
         </div>
         <?php
@@ -750,7 +754,7 @@ class Quform_Mailchimp_Integration_Builder
             wp_send_json(array(
                 'type'    => 'error',
                 'message' => wp_kses(sprintf(
-                    /* translators: %1$s = open link tag, %2$s = close link tag */
+                    /* translators: %1$s: open link tag, %2$s: close link tag */
                     __('Please verify a Mailchimp API key on the %1$splugin settings page%2$s.', 'quform-mailchimp'),
                     sprintf('<a href="%s">', esc_url(admin_url('admin.php?page=quform.mailchimp&sp=settings'))),
                     '</a>'

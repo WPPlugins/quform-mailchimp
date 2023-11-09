@@ -152,4 +152,19 @@ class Quform_Mailchimp_Admin_Page_Controller
     {
         return Quform::get($_GET, 'sp');
     }
+
+    /**
+     * Set the Material Design Icons prefix to 'mdi' for Quform versions 2.17.0 and earlier
+     *
+     * @param   string  $prefix
+     * @return  string
+     */
+    public function mdiIconPrefix($prefix)
+    {
+        if (version_compare(QUFORM_VERSION, '2.17.0', '<=')) {
+            $prefix = 'mdi';
+        }
+
+        return $prefix;
+    }
 }

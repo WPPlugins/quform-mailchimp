@@ -81,6 +81,7 @@ class Quform_Mailchimp_Admin_Page_Settings extends Quform_Mailchimp_Admin_Page
             'options' => $this->options,
             'roles' => get_editable_roles(),
             'caps' => $this->permissions->getAllCapabilitiesWithDescriptions(),
+            'mdiPrefix' => apply_filters('quform_mailchimp_mdi_icon_prefix', 'qfb-mdi'),
         ));
     }
 

@@ -154,7 +154,7 @@ class Quform_Mailchimp_Integration_List_Table extends WP_List_Table
         if ($isSearch) {
             $views['search'] = sprintf(
                 '<a class="qfb-current">%s <span class="count">(%s)</span></a>',
-                /* translators: %s = the search query */
+                /* translators: %s: the search query */
                 esc_html(sprintf(__('Search results for &#8220;%s&#8221;', 'quform-mailchimp'), wp_unslash($_GET['s']))),
                 number_format_i18n($this->_pagination_args['total_items'])
             );
@@ -205,7 +205,7 @@ class Quform_Mailchimp_Integration_List_Table extends WP_List_Table
             $output .= sprintf(
                 '<a href="%s" aria-label="%s">%s</a>',
                 esc_url(add_query_arg(array('id' => $item['id']), admin_url('admin.php?page=quform.mailchimp&sp=edit'))),
-                /* translators: %s = the integration name */
+                /* translators: %s: the integration name */
                 sprintf(esc_attr__('Edit integration &#8220;%s&#8221;', 'quform-mailchimp'), Quform::escape($item['name'])),
                 Quform::escape($item['name'])
             );
@@ -239,7 +239,7 @@ class Quform_Mailchimp_Integration_List_Table extends WP_List_Table
                 $actions['edit'] = sprintf(
                     '<a href="%s" aria-label="%s">%s</a>',
                     esc_url(add_query_arg(array('id' => $item['id']), admin_url('admin.php?page=quform.mailchimp&sp=edit'))),
-                    /* translators: %s = the integration name */
+                    /* translators: %s: the integration name */
                     sprintf(esc_attr__('Edit integration &#8220;%s&#8221;', 'quform-mailchimp'), Quform::escape($item['name'])),
                     esc_html__('Edit', 'quform-mailchimp')
                 );
@@ -253,7 +253,7 @@ class Quform_Mailchimp_Integration_List_Table extends WP_List_Table
                     $actions['deactivate'] = sprintf(
                         '<a href="%s" aria-label="%s">%s</a>',
                         esc_url(add_query_arg(array('id' => $item['id'], '_wpnonce' => $deactivateNonce), $deactivateUrl)),
-                        /* translators: %s = the integration name */
+                        /* translators: %s: the integration name */
                         sprintf(esc_attr__('Deactivate integration &#8220;%s&#8221;', 'quform-mailchimp'), Quform::escape($item['name'])),
                         esc_html__('Deactivate', 'quform-mailchimp')
                     );
@@ -264,7 +264,7 @@ class Quform_Mailchimp_Integration_List_Table extends WP_List_Table
                     $actions['activate'] = sprintf(
                         '<a href="%s" aria-label="%s">%s</a>',
                         esc_url(add_query_arg(array('id' => $item['id'], '_wpnonce' => $activateNonce), $activateUrl)),
-                        /* translators: %s = the integration name */
+                        /* translators: %s: the integration name */
                         sprintf(esc_attr__('Activate integration &#8220;%s&#8221;', 'quform-mailchimp'), Quform::escape($item['name'])),
                         esc_html__('Activate', 'quform-mailchimp')
                     );
@@ -278,7 +278,7 @@ class Quform_Mailchimp_Integration_List_Table extends WP_List_Table
                 $actions['duplicate'] = sprintf(
                     '<a href="%s" aria-label="%s">%s</a>',
                     esc_url(add_query_arg(array('id' => $item['id'], '_wpnonce' => $duplicateNonce), $duplicateUrl)),
-                    /* translators: %s = the integration name */
+                    /* translators: %s: the integration name */
                     sprintf(esc_attr__('Duplicate integration &#8220;%s&#8221;', 'quform-mailchimp'), Quform::escape($item['name'])),
                     esc_html__('Duplicate', 'quform-mailchimp')
                 );
@@ -291,7 +291,7 @@ class Quform_Mailchimp_Integration_List_Table extends WP_List_Table
                 $actions['trash'] = sprintf(
                     '<a href="%s" aria-label="%s">%s</a>',
                     esc_url(add_query_arg(array('id' => $item['id'], '_wpnonce' => $trashNonce), $trashUrl)),
-                    /* translators: %s = the integration name */
+                    /* translators: %s: the integration name */
                     sprintf(esc_attr__('Move integration &#8220;%s&#8221; to the Trash', 'quform-mailchimp'), Quform::escape($item['name'])),
                     esc_html__('Trash', 'quform-mailchimp')
                 );
@@ -304,7 +304,7 @@ class Quform_Mailchimp_Integration_List_Table extends WP_List_Table
                 $actions['untrash'] = sprintf(
                     '<a href="%s" aria-label="%s">%s</a>',
                     esc_url(add_query_arg(array('id' => $item['id'], '_wpnonce' => $untrashNonce), $untrashUrl)),
-                    /* translators: %s = the integration name */
+                    /* translators: %s: the integration name */
                     sprintf(esc_attr__('Restore integration &#8220;%s&#8221; from the Trash', 'quform-mailchimp'), Quform::escape($item['name'])),
                     esc_html__('Restore', 'quform-mailchimp')
                 );
@@ -315,7 +315,7 @@ class Quform_Mailchimp_Integration_List_Table extends WP_List_Table
                 $actions['delete'] = sprintf(
                     '<a href="%s" aria-label="%s">%s</a>',
                     esc_url(add_query_arg(array('id' => $item['id'], '_wpnonce' => $deleteNonce), $deleteUrl)),
-                    /* translators: %s = the integration name */
+                    /* translators: %s: the integration name */
                     sprintf(esc_attr__('Delete integration &#8220;%s&#8221; permanently', 'quform-mailchimp'), Quform::escape($item['name'])),
                     esc_html__('Delete permanently', 'quform-mailchimp')
                 );
@@ -430,7 +430,7 @@ class Quform_Mailchimp_Integration_List_Table extends WP_List_Table
         } else {
             if (current_user_can('quform_mailchimp_add_integrations')) {
                 printf(
-                    /* translators: %1$s = open link tag, %2$s = close link tag */
+                    /* translators: %1$s: open link tag, %2$s: close link tag */
                     esc_html__('No integrations found, %1$sclick here%2$s to create one.', 'quform-mailchimp'),
                     sprintf('<a href="%s">', esc_url(admin_url('admin.php?page=quform.mailchimp&sp=add'))),
                     '</a>'
