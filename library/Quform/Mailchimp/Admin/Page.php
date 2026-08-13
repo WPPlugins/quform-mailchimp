@@ -64,7 +64,6 @@ abstract class Quform_Mailchimp_Admin_Page extends Quform_Admin_Page
 
         $output .= '</ul>';
 
-
         return $output;
     }
 }

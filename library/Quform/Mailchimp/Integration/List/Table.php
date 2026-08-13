@@ -56,8 +56,8 @@ class Quform_Mailchimp_Integration_List_Table extends WP_List_Table
 
         $args = array(
             'active' => null,
-            'orderby' => $this->getOrderBy(strtolower(Quform::get($_GET, 'orderby'))),
-            'order' => $this->getOrder(strtolower(Quform::get($_GET, 'order'))),
+            'orderby' => $this->getOrderBy(strtolower((string) Quform::get($_GET, 'orderby'))),
+            'order' => $this->getOrder(strtolower((string) Quform::get($_GET, 'order'))),
             'trashed' => false,
             'limit' => $perPage,
             'offset' => ($this->get_pagenum() - 1) * $perPage,

@@ -22,6 +22,9 @@
 .qfb-settings-heading > i.mdi {
     font-size: 140%;
 }
+.qfb-button-green > i.mdi {
+    font-size: 120%;
+}
 /* Sub nav */
 .quform_mailchimp_admin_page_integrations_list .qfb-tabs-nav-mailchimp-integrations a,
 .quform_mailchimp_admin_page_integrations_list .qfb-tabs-nav-mailchimp-integrations a:hover,
