@@ -105,21 +105,6 @@ class Quform_Mailchimp_Admin_Page_Controller
     }
 
     /**
-     * Get the menu icon color
-     *
-     * @param   string  The current menu icon hex color
-     * @return  string
-     */
-    public function getMenuIconColor($color)
-    {
-        if (Quform::get($_GET, 'page') == 'quform.mailchimp') {
-            $color = '#ffffff';
-        }
-
-        return $color;
-    }
-
-    /**
      * Convert the given screen ID into a page name
      *
      * @param   string  $id  The screen ID, e.g. toplevel_page_quform.forms

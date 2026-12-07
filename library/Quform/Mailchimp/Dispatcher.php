@@ -22,7 +22,6 @@ class Quform_Mailchimp_Dispatcher
         if (is_admin() || defined('QUFORM_TESTING')) {
             // Menus and pages
             add_action('quform_admin_menu', array($container['mailchimpAdminPageController'], 'createMenus'));
-            add_action('quform_admin_menu_icon_color', array($container['mailchimpAdminPageController'], 'getMenuIconColor'));
             add_action('current_screen', array($container['mailchimpAdminPageController'], 'process'));
             add_filter('admin_title', array($container['mailchimpAdminPageController'], 'setAdminTitle'));
             add_filter('admin_body_class', array($container['mailchimpAdminPageController'], 'addBodyClass'));
